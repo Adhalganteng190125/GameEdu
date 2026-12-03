@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Badge, Button, Card, CardHeader, CardTitle } from "@gameedu/ui";
+import { Badge, Card, CardHeader, CardTitle } from "@gameedu/ui";
 import type { Soal } from "@gameedu/types";
 import { getAllSoal } from "../lib/soalStorage";
 
@@ -22,14 +22,14 @@ function StatCard({
   }[accent];
 
   return (
-    <Card className="flex items-start gap-4">
-      <div className={`flex h-11 w-11 items-center justify-center rounded-xl text-lg ${accentClass}`}>
-        ●
+    <Card className="flex min-h-[112px] items-center gap-4 rounded-[18px] border-0 p-4 shadow-[0_8px_30px_rgba(69,75,120,.055)] md:p-5">
+      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] ${accentClass}`}>
+        <span className="h-2.5 w-2.5 rounded-full bg-current" />
       </div>
-      <div>
-        <p className="text-sm font-semibold text-slate-700">{title}</p>
-        <p className="text-xs text-slate-400">{caption}</p>
-        <p className="mt-1 text-lg font-bold text-slate-800">{value}</p>
+      <div className="min-w-0">
+        <p className="text-[12px] font-bold text-[#77778e]">{title}</p>
+        <p className="mt-0.5 text-[10px] text-[#b0b1bf]">{caption}</p>
+        <p className="mt-1.5 text-[20px] font-black leading-none text-[#303149]">{value}</p>
       </div>
     </Card>
   );
@@ -52,32 +52,30 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Hero */}
-      <Card className="flex flex-col items-center justify-between gap-6 bg-gradient-to-r from-brand-600 to-brand-500 p-8 text-white md:flex-row">
-        <div>
-          <h1 className="text-2xl font-bold md:text-3xl">Ubah bab jadi arena kelas</h1>
-          <p className="mt-2 max-w-md text-sm text-brand-50">
+      <Card className="relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-[24px] border-0 bg-gradient-to-br from-[#6258d9] via-[#7768dc] to-[#9a83df] p-6 text-white shadow-[0_18px_45px_rgba(98,88,217,.18)] md:min-h-[245px] md:flex-row md:items-center md:p-10">
+        <div className="relative z-10 max-w-[540px]">
+          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.18em] text-white/70">Dashboard Guru</p>
+          <h1 className="text-[26px] font-black leading-tight md:text-[38px]">Ubah setiap bab menjadi arena kelas</h1>
+          <p className="mt-3 max-w-md text-[13px] leading-6 text-white/75">
             Kelola bank soal, buat sesi game, dan pantau progres siswa — semua dari satu dashboard.
           </p>
-          <Link to="/sesi-game">
-            <Button variant="secondary" className="mt-4">
-              Buat sesi game →
-            </Button>
+          <Link
+            to="/sesi-game"
+            className="mt-5 inline-flex h-11 items-center rounded-xl bg-white px-5 text-[12px] font-black text-[#6258d9] shadow-lg shadow-indigo-900/10 transition-transform hover:-translate-y-0.5"
+          >
+            Buat sesi game →
           </Link>
         </div>
-        <div className="grid grid-cols-3 gap-3 text-center text-sm font-bold text-brand-700">
-          {["A", "B", "C", "D"].map((huruf) => (
-            <div
-              key={huruf}
-              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/90"
-            >
+        <div className="absolute -right-12 -top-14 h-64 w-64 rounded-full border-[28px] border-white/[0.07]" />
+        <div className="relative hidden h-[150px] w-[150px] shrink-0 rotate-3 grid-cols-2 gap-3 md:grid">
+          {["A", "B", "C", "D"].map((huruf, index) => (
+            <div key={huruf} className={`flex items-center justify-center rounded-[22px] text-xl font-black text-[#6258d9] shadow-xl ${index === 1 ? "translate-y-3 bg-[#ffc85c]" : index === 2 ? "-translate-y-3 bg-[#65d3ae]" : "bg-white"}`}>
               {huruf}
             </div>
           ))}
         </div>
       </Card>
 
-      {/* Stat cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard
           title="Total soal"
@@ -94,8 +92,7 @@ export default function Dashboard() {
         <StatCard title="Soal HOTS" caption="Level C4–C6" value={`${soalHots} soal`} accent="blue" />
       </div>
 
-      {/* Soal terbaru */}
-      <Card>
+      <Card className="rounded-[20px] border-0 shadow-[0_8px_30px_rgba(69,75,120,.055)]">
         <CardHeader>
           <CardTitle>Soal terbaru</CardTitle>
           <Link to="/bank-soal" className="text-sm font-semibold text-brand-600 hover:underline">

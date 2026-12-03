@@ -2,9 +2,9 @@
   "name": "gameedu",
   "private": true,
   "version": "0.1.0",
-  "description": "GameEdu - Platform Game Edukasi (Web, Smartboard, Mobile) - Pemrograman Web II",
+  "description": "GameEdu - Platform Web Pembelajaran Interaktif - Pemrograman Web II",
   "workspaces": [
-    "frontend/*",
+    "frontend/web",
     "backend",
     "packages/*"
   ],

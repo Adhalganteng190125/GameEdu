@@ -1,23 +1,20 @@
 # GameEdu
 
-Platform Game Edukasi — **Web, Smartboard, dan Mobile** terintegrasi.
-Membuat aplikasi game edukasi yang bisa digunakan oleh pendidik/tutor untuk pembelajaran interaktif.
+Platform Game Edukasi berbasis web untuk membantu guru mengelola bank soal,
+menyiapkan sesi game, dan memantau aktivitas pembelajaran.
 
 Tugas Akhir — Mata Kuliah **Pemrograman Web II**
 Dosen: Uli Rizki, M.Kom — Universitas Nurul Huda
 
-## Gambaran Permainan (Progressive Web Application)
+## Gambaran Aplikasi
 
-| Platform | Digunakan oleh | Fungsi |
-|---|---|---|
-| **Web** | Guru | Mengatur soal, sesi game, kelas, siswa, dan laporan |
-| **Smartboard** | Guru & Siswa | Media interaktif antara guru dan murid |
-| **Mobile** | Siswa | Menjawab soal secara individu maupun kelompok |
+Frontend proyek ini berfokus pada aplikasi web dashboard untuk guru:
+mengelola soal, membuat sesi game, mengatur kelas dan siswa, serta meninjau laporan.
 
 ## Status Milestone
 
 - [x] **Milestone 1** — Project, repository, dan tampilan Web untuk Guru (dashboard, bank soal)
-- [ ] **Milestone 2** — Tampilan Smartboard & Mobile, integrasi sesi game real-time
+- [ ] **Milestone 2** — Penyempurnaan alur sesi game dan integrasi backend
 - [ ] **Milestone 3** — Laporan, autentikasi, deployment
 
 ## Struktur Proyek
@@ -27,9 +24,7 @@ GameEdu/
 ├── docker-compose.yml       # MySQL + phpMyAdmin untuk pengembangan lokal
 ├── docs/                    # Aset & panduan anggota kelompok
 ├── frontend/
-│   ├── web/                 # Dashboard Guru (React + Vite + TS) — fokus Milestone 1
-│   ├── smartboard/          # Tampilan Smartboard — Milestone 2
-│   └── mobile/              # PWA Siswa — Milestone 2
+│   └── web/                 # Dashboard Guru (React + Vite + TS)
 ├── backend/                 # REST API (Node + Express + TypeScript)
 ├── sql/                     # Migration & seed SQL (MySQL)
 └── packages/
