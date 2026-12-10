@@ -1,4 +1,4 @@
-![Logo GameEdu](docs/logo-icon.png)
+![Logo GameEdu](docs/logo.png)
 
 #GameEdu
 
