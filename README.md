@@ -1,6 +1,6 @@
 ![Logo GameEdu](docs/logo.png)
 
-#GameEdu
+GameEdu
 
 Platform Game Edukasi berbasis web untuk membantu guru mengelola bank soal,
 menyiapkan sesi game, dan memantau aktivitas pembelajaran.
@@ -16,7 +16,7 @@ mengelola soal, membuat sesi game, mengatur kelas dan siswa, serta meninjau lapo
 ## Status Milestone
 
 - [x] **Milestone 1** — Project, repository, dan tampilan Web untuk Guru (dashboard, bank soal)
-- [ ] **Milestone 2** — Penyempurnaan alur sesi game dan integrasi backend
+- [x] **Milestone 2** — Penyempurnaan alur sesi game dan integrasi backend
 - [ ] **Milestone 3** — Laporan, autentikasi, deployment
 
 ## Struktur Proyek
