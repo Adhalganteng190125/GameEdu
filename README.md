@@ -1,4 +1,4 @@
-![Logo GameEdu](/path/logo.png)
+![Logo GameEdu](docs/logo.png)
 
 #GameEdu
 
