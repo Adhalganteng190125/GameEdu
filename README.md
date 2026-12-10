@@ -1,4 +1,4 @@
-<img src="assets/logo-icon.png" width="160" />
+![Logo GameEdu](/path/logo.png)
 
 #GameEdu
 
