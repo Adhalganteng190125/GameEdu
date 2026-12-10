@@ -1,4 +1,4 @@
-<img src="assets/logo-icon.png" alt="Logo GameEdu" width="160" />
+<img src="assets/logo-icon.png" width="160" />
 
 #GameEdu
 
