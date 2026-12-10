@@ -8,7 +8,7 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { to: "/", label: "Beranda", icon: "home" },
+  { to: "/dashboard", label: "Beranda", icon: "home" },
   { to: "/bank-soal", label: "Bank Soal", icon: "soal" },
   { to: "/sesi-game", label: "Sesi Game", icon: "game" },
   { to: "/kelas-siswa", label: "Kelas & Siswa", icon: "class" },
@@ -42,7 +42,7 @@ export function Sidebar() {
 
         <nav className="flex flex-col gap-1.5">
           {navItems.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.to === "/"} className={({ isActive }) =>
+            <NavLink key={item.to} to={item.to} end className={({ isActive }) =>
               `flex items-center gap-3 rounded-[14px] px-3.5 py-3 text-[13px] font-bold transition-all ${isActive ? "bg-[#efedff] text-[#6258d9]" : "text-[#77778e] hover:bg-[#f7f7fb] hover:text-[#45455c]"}`}>
               <Icon name={item.icon} />
               {item.label}
@@ -53,7 +53,7 @@ export function Sidebar() {
 
       <nav className="fixed bottom-0 left-0 right-0 z-40 flex h-[68px] items-center justify-around border-t border-[#eceef5] bg-white/95 px-2 backdrop-blur md:hidden">
         {navItems.slice(0, 5).map((item) => (
-          <NavLink key={item.to} to={item.to} end={item.to === "/"} className={({ isActive }) =>
+          <NavLink key={item.to} to={item.to} end className={({ isActive }) =>
             `flex min-w-[58px] flex-col items-center gap-1 rounded-xl py-2 text-[10px] font-bold ${isActive ? "text-[#6258d9]" : "text-[#9a9bad]"}`}>
             <Icon name={item.icon} />
             <span>{item.label.replace(" & Siswa", "")}</span>

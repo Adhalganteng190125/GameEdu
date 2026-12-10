@@ -11,6 +11,11 @@ function required(name: string, fallback?: string): string {
 export const env = {
   port: Number(process.env.PORT ?? 3001),
   corsOrigin: process.env.CORS_ORIGIN ?? "http://localhost:5173",
+  auth: {
+    username: required("AUTH_USERNAME"),
+    password: required("AUTH_PASSWORD"),
+    sessionSecret: required("AUTH_SESSION_SECRET"),
+  },
   db: {
     host: required("DB_HOST", "localhost"),
     port: Number(process.env.DB_PORT ?? 3306),

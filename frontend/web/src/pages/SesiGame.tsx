@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@gameedu/ui";
-import type { SesiGame as SesiGameType, Soal } from "@gameedu/types";
+import type { Kelas, SesiGame as SesiGameType, Soal } from "@gameedu/types";
+import { getAllKelas } from "../lib/kelasStorage";
 import { getAllSoal } from "../lib/soalStorage";
 
 type GameMode = {
@@ -57,9 +58,10 @@ function makeRoomCode() {
 
 export default function SesiGame() {
   const [soal, setSoal] = useState<Soal[]>([]);
+  const [kelas, setKelas] = useState<Kelas[]>([]);
   const [selectedMode, setSelectedMode] = useState("Speed Clash");
   const [selectedBab, setSelectedBab] = useState("");
-  const [selectedKelas, setSelectedKelas] = useState("XI IPA 2");
+  const [selectedKelas, setSelectedKelas] = useState("");
   const [questionCount, setQuestionCount] = useState(10);
   const [roomCode, setRoomCode] = useState(makeRoomCode);
   const [sessions, setSessions] = useState<SesiGameType[]>([]);
@@ -70,6 +72,10 @@ export default function SesiGame() {
     const allSoal = getAllSoal();
     setSoal(allSoal);
     if (allSoal.length) setSelectedBab(allSoal[0].bab);
+
+    const allKelas = getAllKelas();
+    setKelas(allKelas);
+    if (allKelas.length) setSelectedKelas(allKelas[0].id);
   }, []);
 
   const babOptions = useMemo(
@@ -88,6 +94,8 @@ export default function SesiGame() {
   );
 
   function createSession() {
+    if (!selectedKelas) return;
+
     const selectedSoal = soalForBab.slice(0, actualQuestionCount);
     const session: SesiGameType = {
       id: `session-${Date.now()}`,
@@ -243,9 +251,13 @@ export default function SesiGame() {
                     onChange={(event) => setSelectedKelas(event.target.value)}
                     className="h-12 rounded-xl border border-[#e7e9f2] bg-[#fafaff] px-3 text-[14px] font-semibold text-[#55566c] outline-none transition focus:border-[#6258d9] focus:ring-2 focus:ring-[#6258d9]/10"
                   >
-                    <option>XI IPA 2</option>
-                    <option>XI IPA 1</option>
-                    <option>X IPS 1</option>
+                    {kelas.length === 0 ? (
+                      <option value="">Buat kelas terlebih dahulu</option>
+                    ) : (
+                      kelas.map((item) => (
+                        <option key={item.id} value={item.id}>{item.nama}</option>
+                      ))
+                    )}
                   </select>
                 </label>
 
@@ -349,7 +361,7 @@ export default function SesiGame() {
                   Kelas
                 </dt>
                 <dd className="mt-1 text-[13px] font-bold text-[#55566c]">
-                  {selectedKelas}
+                  {kelas.find((item) => item.id === selectedKelas)?.nama ?? "Belum dipilih"}
                 </dd>
               </div>
               <div>
@@ -376,10 +388,16 @@ export default function SesiGame() {
                 createSession();
                 setActiveTab("riwayat");
               }}
-              className="h-12 w-full rounded-[13px] bg-[#6258d9] text-[14px] font-bold text-white shadow-[0_10px_24px_rgba(98,88,217,.20)] transition hover:bg-[#574dc9] active:scale-[0.99]"
+              disabled={!selectedKelas}
+              className="h-12 w-full rounded-[13px] bg-[#6258d9] text-[14px] font-bold text-white shadow-[0_10px_24px_rgba(98,88,217,.20)] transition hover:bg-[#574dc9] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Buat sesi game
             </button>
+            {!selectedKelas && (
+              <p className="mt-3 text-center text-xs text-[#9a9baa]">
+                Tambahkan kelas di menu Kelas &amp; Siswa untuk membuat sesi.
+              </p>
+            )}
           </Card>
         </div>
       ) : (
@@ -429,7 +447,7 @@ export default function SesiGame() {
                       {session.namaPermainan}
                     </p>
                     <p className="mt-0.5 truncate text-[10px] text-[#aaaabd]">
-                      {session.bab} · {session.kelasId} · {session.soalIds.length} soal
+                      {session.bab} · {kelas.find((item) => item.id === session.kelasId)?.nama ?? "Kelas"} · {session.soalIds.length} soal
                     </p>
                   </div>
                   <span className="rounded-lg bg-[#f1efff] px-3 py-2 text-[11px] font-black text-[#6258d9]">
