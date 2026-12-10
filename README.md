@@ -1,4 +1,6 @@
-![Logo GameEdu(docs/logo-icon.png)
+![Logo GameEdu](docs/logo-icon.png)
+
+#GameEdu
 
 Platform Game Edukasi berbasis web untuk membantu guru mengelola bank soal,
 menyiapkan sesi game, dan memantau aktivitas pembelajaran.
