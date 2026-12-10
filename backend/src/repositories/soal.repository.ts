@@ -4,8 +4,8 @@ import { pool } from "../config/db";
 import type { Soal } from "@gameedu/types";
 
 /**
- * Satu-satunya lapisan yang boleh berisi SQL mentah untuk tabel `soal`.
- * Service/controller tidak boleh menulis query SQL langsung.
+- Satu-satunya lapisan yang boleh berisi SQL mentah untuk tabel `soal`.
+- Service/controller tidak boleh menulis query SQL langsung.
  */
 
 interface SoalRow extends RowDataPacket {
@@ -14,7 +14,7 @@ interface SoalRow extends RowDataPacket {
   pertanyaan: string;
   jenis: Soal["jenis"];
   tingkat: Soal["tingkat"];
-  opsi_json: string | null;
+  opsi_json: string | Soal["opsi"] | null;
   jawaban_benar: string;
   durasi_detik: number;
   sudah_direview: number;
@@ -28,7 +28,11 @@ function toSoal(row: SoalRow): Soal {
     pertanyaan: row.pertanyaan,
     jenis: row.jenis,
     tingkat: row.tingkat,
-    opsi: row.opsi_json ? JSON.parse(row.opsi_json) : undefined,
+    opsi: row.opsi_json
+      ? typeof row.opsi_json === "string"
+        ? JSON.parse(row.opsi_json)
+        : row.opsi_json
+      : undefined,
     jawabanBenar: row.jawaban_benar,
     durasiDetik: row.durasi_detik,
     sudahDireview: Boolean(row.sudah_direview),
